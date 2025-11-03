@@ -1,0 +1,271 @@
+/* CSS Fixes for Comments and Suggestions Compatibility */
+
+/* Template Preview Document Container - Ensure proper layout for comments panel */
+.template-content-preview {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  min-height: 500px;
+}
+
+.document-container {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  position: relative;
+}
+
+.document-viewer {
+  flex: 1;
+  min-width: 0; /* Allow flexbox to shrink */
+}
+
+.document-page {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 20px;
+  margin: 0 auto;
+  max-width: 210mm; /* A4 width */
+  min-height: 297mm; /* A4 height */
+}
+
+.document-content {
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #333;
+}
+
+/* Comments Panel - Right side panel */
+.comments-panel {
+  width: 280px; /* reduced from 320px */
+  min-width: 280px;
+  max-width: 320px; /* keep an upper bound */
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 12px; /* reduced from 16px */
+  border: 1px solid #e1e5e9;
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+  position: sticky;
+  top: 20px;
+}
+
+/* Comments List Styling */
+.comments-list {
+  max-height: calc(100vh - 400px);
+  overflow-y: auto;
+}
+
+/* Compact cards */
+.comment-card, .suggestion-card {
+  font-size: 12px; /* smaller text */
+  padding: 8px;    /* reduced padding */
+}
+
+.comment-card {
+  transition: all 0.2s ease;
+  border: 1px solid #e8e8e8;
+}
+
+.comment-card:hover {
+  border-color: #1890ff;
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.15);
+}
+
+.comment-card.highlighted-active {
+  border-color: #1890ff;
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Suggestion Cards */
+.suggestions-list {
+  max-height: calc(100vh - 400px);
+  overflow-y: auto;
+}
+
+.suggestion-card {
+  transition: all 0.2s ease;
+  border: 1px solid #e8e8e8;
+}
+
+.suggestion-card:hover {
+  border-color: #faad14;
+  box-shadow: 0 2px 8px rgba(250, 173, 20, 0.15);
+}
+
+.suggestion-card.highlighted-active {
+  border-color: #faad14;
+  box-shadow: 0 4px 12px rgba(250, 173, 20, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Highlighted Text in Content */
+.temp-comment-highlight {
+  background-color: #fff566 !important;
+  border-left: 3px solid #1890ff !important;
+  padding: 2px 4px !important;
+  border-radius: 3px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+  animation: highlightPulse 0.5s ease-in-out;
+}
+
+.temp-suggestion-highlight {
+  background-color: #fffbf0 !important;
+  border-left: 3px solid #faad14 !important;
+  padding: 2px 4px !important;
+  border-radius: 3px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+  animation: highlightPulse 0.5s ease-in-out;
+}
+
+@keyframes highlightPulse {
+  0% { 
+    opacity: 0.7; 
+    transform: scale(1); 
+  }
+  50% { 
+    opacity: 1; 
+    transform: scale(1.02); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+/* Reply sections */
+.replies-section {
+  border-top: 1px solid #f0f0f0;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.reply-item {
+  margin-bottom: 12px;
+  padding-left: 16px;
+  border-left: 2px solid #f0f0f0;
+  background: rgba(0,0,0,0.02);
+  border-radius: 4px;
+  padding: 8px 12px;
+}
+
+/* Debug info styling */
+.debug-info {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  max-height: 100px;
+  overflow-y: auto;
+  word-break: break-all;
+}
+
+/* Show comments button */
+.show-comments-btn {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Content layout adjustments for comments active state */
+.content-container.comments-active .template-content-preview {
+  max-width: calc(100vw - 400px);
+}
+
+.content-container.toc-collapsed.comments-active .template-content-preview {
+  max-width: calc(100vw - 320px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .comments-panel {
+    width: 280px;
+    min-width: 280px;
+  }
+  
+  .content-container.comments-active .template-content-preview {
+    max-width: calc(100vw - 320px);
+  }
+}
+
+@media (max-width: 768px) {
+  .document-container {
+    flex-direction: column;
+  }
+  
+  .comments-panel {
+    width: 100%;
+    min-width: auto;
+    max-width: none;
+    position: relative;
+    top: auto;
+    max-height: 400px;
+  }
+  
+  .show-comments-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    top: auto;
+    transform: none;
+  }
+}
+
+/* Fix for blockquote highlighting clickable area */
+blockquote {
+  cursor: pointer !important;
+  transition: background-color 0.2s ease;
+}
+
+blockquote:hover {
+  background-color: rgba(0,0,0,0.05);
+}
+
+/* Ensure highlighted text spans are visible and selectable */
+[data-comment-id], [data-suggestededit-id] {
+  position: relative;
+  z-index: 1;
+}
+
+/* Activity timeline styling */
+.activity-timeline {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* Ensure proper spacing for tab content */
+.template-page-content {
+  padding: 0;
+}
+
+.template-content .ant-tabs-content-holder {
+  padding: 0;
+}
+
+.template-content .ant-card {
+  border-radius: 8px;
+}
+
+/* Fix for general comment section */
+.general-comment-section {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+  border: 1px solid #e8e8e8;
+}
+
+/* Badge styling improvements */
+.ant-badge {
+  font-size: 12px;
+}
+
+.ant-badge-count {
+  box-shadow: 0 0 0 1px #fff;
+}
